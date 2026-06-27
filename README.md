@@ -73,6 +73,7 @@ npm run test:headed
 
 - Verify required-field validation for an empty form.
 - Verify invalid email validation.
+- Verify required email validation.
 - Verify required password validation.
 - Verify required terms validation.
 - Verify duplicate email validation.

@@ -40,6 +40,19 @@ test.describe('Registration step 1 - negative scenarios', () => {
     });
   });
 
+  test('shows required validation when email is missing', async ({ page }) => {
+    await test.step('Submit valid password and terms without an email', async () => {
+      await registrationPage.fillPassword(registrationUser.validPassword);
+      await registrationPage.acceptTerms();
+      await registrationPage.submit();
+    });
+
+    await test.step('Verify email required validation is displayed', async () => {
+      await expect(page.getByText(registrationValidationMessages.requiredField)).toBeVisible();
+      await expect(registrationPage.activationDialog).toBeHidden();
+    });
+  });
+
   test('shows required validation when password is missing', async ({ page }) => {
     await test.step('Submit valid email and terms without a password', async () => {
       await registrationPage.fillEmail(generateStagingEmail());
