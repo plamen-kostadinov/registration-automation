@@ -31,6 +31,8 @@ utils/
 
 docs/
   assignment.pdf
+  pom-guidelines.md
+  test-cases.md
 
 README.md
 playwright.config.ts
@@ -60,6 +62,11 @@ Run with a visible browser:
 ```bash
 npm run test:headed
 ```
+
+## Documentation
+
+- [Test Cases](docs/test-cases.md)
+- [Page Object Model Guidelines](docs/pom-guidelines.md)
 
 ## Automated Scenarios
 
