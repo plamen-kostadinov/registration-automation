@@ -68,6 +68,10 @@ npm run test:headed
 - [Test Cases](docs/test-cases.md)
 - [Page Object Model Guidelines](docs/pom-guidelines.md)
 
+## Future Improvements
+
+- Integrate Allure Report to provide richer execution reporting, screenshots, and trend analysis.
+
 ## Automated Scenarios
 
 ### Positive Scenarios
@@ -87,14 +91,12 @@ npm run test:headed
 
 ## TODO / Non-Automated Scenarios
 
-- Activation-code email delivery.
-- Correct, incorrect, expired and resent activation-code behavior.
-- Registration steps 2-4: personal info, payment details and proof of employment.
-- Payment provider behavior.
-- Production URL validation.
-- Full accessibility audit.
-- Full responsive/mobile coverage.
-- External legal link content validation.
+- Verify Terms and Conditions link opens the expected page.
+- Verify Membership Rules link opens the expected page.
+- Verify Privacy Policy link opens the expected page.
+- Verify password visibility toggle shows and hides the password value.
+- Verify registration form cannot be submitted with whitespace-only email.
+- Verify registration form cannot be submitted with whitespace-only password.
 
 ## Design Decisions
 
@@ -107,8 +109,8 @@ npm run test:headed
 
 ## Assumptions and Limitations
 
-- Tests target staging only: `https://code-staging-web.on.dev-craft.tech`.
-- Happy-path and duplicate-email tests create throwaway staging users.
+- Tests target the staging environment only: `https://code-staging-web.on.dev-craft.tech`.
+- Happy-path and duplicate-email tests create temporary staging users.
 - Unique emails are generated with a `qa+...@example.com` pattern.
-- Dynamic app-generated input IDs are intentionally avoided.
-- The terms checkbox is a custom Quasar component, so the tests click its visible checkbox box rather than the hidden native input.
+- Dynamically generated element IDs are avoided in favor of stable locators.
+- The terms checkbox is implemented as a custom Quasar component, so tests interact with the visible checkbox element rather than the hidden native input.
